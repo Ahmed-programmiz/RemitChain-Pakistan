@@ -1,6 +1,27 @@
 
 # RemitChain Pakistan
 
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Online-success)](https://remitchain-pakistan.onrender.com)
+![Network](https://img.shields.io/badge/Network-Sepolia-blue)
+![Tests](https://img.shields.io/badge/Tests-30%20Passed-success)
+![Solidity](https://img.shields.io/badge/Solidity-0.8.34-purple)
+
+## Live Application
+
+**Website:** https://remitchain-pakistan.onrender.com
+
+The application is hosted on Render using a combined
+Node.js frontend and backend server.
+
+The free hosting instance may enter sleep mode during
+inactivity, resulting in a delay on the first visit.
+
+All blockchain functionality operates on the Ethereum
+Sepolia testnet for educational purposes only.
+
+
+
 ### Blockchain-Based Cross-Border Remittance System
 
 RemitChain Pakistan is an educational decentralized application
