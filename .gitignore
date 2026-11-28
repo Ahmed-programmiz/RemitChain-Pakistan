@@ -1,0 +1,75 @@
+# Node modules
+/node_modules
+
+# Compilation output
+/dist
+
+# pnpm deploy output
+/bundle
+
+# Hardhat Build Artifacts
+/artifacts
+
+# Hardhat compilation (v2) support directory
+/cache
+
+# Typechain output
+/types
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Hardhat coverage reports
+/coverage
+
+# Gas snapshot files
+/.gas-snapshot
+
+# Snapshot cheatcodes output
+/snapshots
+
+
+# AI development tool configurations
+/.agents/
+/.claude/
+/AGENTS.md
+/CLAUDE.md
+
+# Sensitive wallet and credential files
+**/keystore/
+**/keystores/
+**/secrets/
+**/credentials/
+**/private-key*
+**/private_key*
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+
+# Hardhat deployment records
+/ignition/deployments/
+
+# Screenshots pending privacy review
+/Screenshots/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local editor settings
+/.vscode/
+/.idea/
+
+# Unused Hardhat sample transaction script
+/scripts/send-op-tx.ts

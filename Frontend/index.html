@@ -1,0 +1,1010 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RemitChain Pakistan</title>
+    <meta name="description" content="An educational blockchain remittance platform for Pakistan.">
+
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+    <script src="./ethers.umd.min.js" defer></script>
+    <script src="./navigation.js" defer></script>
+    <script src="./translations.js" defer></script>
+    <script src="./exchangeRates.js" defer></script>
+    <script src="./providerQuotes.js" defer></script>
+    <script src="./app.js" defer></script>
+    <script src="./financialTranslations.js" defer></script>
+    <script src="./costCharts.js" defer></script>
+    <script src="./financialComparison.js" defer></script>
+    <script src="./blockchainCosts.js" defer></script>
+    <script src="./payout.js" defer></script>
+    <script src="./certificates.js" defer></script>
+</head>
+
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#dashboard" class="brand">
+            <div class="brand-icon">RC</div>
+            <div class="brand-name">
+                <strong>RemitChain</strong>
+                <span>PAKISTAN</span>
+            </div>
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="#dashboard" data-i18n="dashboard">Dashboard</a>
+            <a href="#send" data-i18n="send">Send</a>
+            <a href="#track" data-i18n="track">Track</a>
+            <a href="#compare">Compare Costs</a>
+            <a href="#payout" data-i18n="payout">Payout</a>
+            <a href="#certificates" data-i18n="certificates">Certificates</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <div class="language-switcher">
+                <button id="englishButton" type="button"
+                    lang="en" aria-pressed="true">
+                    EN
+                </button>
+
+                <button id="urduButton" type="button"
+                    lang="ur" aria-pressed="false">
+                    اردو
+                </button>
+            </div>
+
+            <button id="connectWallet"
+                class="btn btn-primary"
+                data-i18n="connectWallet"
+                type="button">
+                Connect wallet
+            </button>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Testnet Notice -->
+        <div class="testnet-notice">
+            <span class="network-dot"></span>
+            <strong>Sepolia Testnet</strong>
+
+            <span data-i18n="testnetNotice">
+                Educational demonstration. No real money is transferred.
+            </span>
+        </div>
+
+        <!-- Dashboard -->
+        <section id="dashboard">
+
+            <div class="section-heading">
+                <h1 data-i18n="dashboardTitle">
+                    Your remittances
+                </h1>
+
+                <p data-i18n="dashboardDescription">
+                    Send, receive and track your transfers in one place.
+                </p>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <article class="balance-card">
+
+                    <p data-i18n="availableBalance">
+                        Available balance
+                    </p>
+
+                    <div class="balance-value">
+                        <span id="rpkBalance">--</span>
+                        <span>RPK</span>
+                    </div>
+
+                    <p data-i18n="testToken">
+                        RemitPK test tokens
+                    </p>
+
+                </article>
+
+                <article class="card wallet-card">
+
+                    <h2 data-i18n="myWallet">
+                        My wallet
+                    </h2>
+
+                    <p data-i18n="walletConnection">
+                        Connection status
+                    </p>
+
+                    <strong id="walletStatus"
+                        data-i18n="notConnected">
+                        Not connected
+                    </strong>
+
+                    <div class="wallet-details">
+                        <span data-i18n="network">Network</span>
+                        <strong id="networkStatus">--</strong>
+                    </div>
+
+                    <div class="wallet-details">
+                        <span data-i18n="walletAddress">
+                            Wallet address
+                        </span>
+
+                        <span id="walletAddress" dir="ltr">--</span>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+
+                <a href="#send" class="action-card">
+                    <strong data-i18n="sendMoney">Send money</strong>
+                    <p data-i18n="sendActionDescription">
+                        Create a new transfer
+                    </p>
+                </a>
+
+                <a href="#track" class="action-card">
+                    <strong data-i18n="trackTransfer">Track transfer</strong>
+                    <p data-i18n="trackActionDescription">
+                        Check your transfer status
+                    </p>
+                </a>
+
+                <a href="#payout" class="action-card">
+                    <strong data-i18n="receiveMoney">Receive money</strong>
+                    <p data-i18n="payoutActionDescription">
+                        Explore simulated payouts
+                    </p>
+                </a>
+
+                <a href="#certificates" class="action-card">
+                    <strong data-i18n="certificates">Certificates</strong>
+                    <p data-i18n="certificateActionDescription">
+                        View blockchain receipts
+                    </p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Send Remittance -->
+        <section id="send" class="card feature-section">
+
+            <div class="section-heading">
+                <h2 data-i18n="sendMoney">Send money</h2>
+
+                <p data-i18n="sendDescription">
+                    Send test tokens to a recipient through our smart contract.
+                </p>
+            </div>
+
+            <form id="sendForm">
+
+                <label for="recipientAddress"
+                    data-i18n="recipientAddress">
+                    Recipient's wallet address
+                </label>
+
+                <input type="text"
+                    id="recipientAddress"
+                    placeholder="0x..."
+                    dir="ltr"
+                    autocomplete="off"
+                    spellcheck="false"
+                    required>
+
+                <small data-i18n="recipientHelp">
+                    Enter the recipient's Sepolia wallet address.
+                </small>
+
+                <label for="tokenAmount" data-i18n="amount">
+                    Amount to send
+                </label>
+
+                <div class="amount-input">
+                    <input type="number"
+                        id="tokenAmount"
+                        min="0.000001"
+                        step="any"
+                        placeholder="0.00"
+                        required>
+
+                    <span>RPK</span>
+                </div>
+
+                <label for="expiryMinutes"
+                    data-i18n="expiryTime">
+                    Claim deadline
+                </label>
+
+                <select id="expiryMinutes">
+                    <option value="5" data-i18n="fiveMinutes">
+                        5 minutes
+                    </option>
+
+                    <option value="60" selected data-i18n="oneHour">
+                        1 hour
+                    </option>
+
+                    <option value="1440" data-i18n="oneDay">
+                        24 hours
+                    </option>
+
+                    <option value="10080" data-i18n="sevenDays">
+                        7 days
+                    </option>
+
+                    <option value="43200" data-i18n="thirtyDays">
+                        30 days
+                    </option>
+                </select>
+
+                <small data-i18n="expiryHelp">
+                    If the recipient does not claim the tokens before
+                    this deadline, you can request a refund.
+                </small>
+
+                <!-- Fee Summary -->
+                <div class="transfer-summary">
+
+                    <div class="summary-row">
+                        <span data-i18n="transferAmount">
+                            Transfer amount
+                        </span>
+                        <strong id="summaryAmount">-- RPK</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span data-i18n="platformFee">
+                            Platform fee
+                        </span>
+                        <strong>0 RPK</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span data-i18n="networkFee">
+                            Network fee
+                        </span>
+                        <strong id="networkFee">--</strong>
+                    </div>
+
+                    <div class="summary-row total">
+                        <span data-i18n="recipientReceives">
+                            Recipient receives
+                        </span>
+                        <strong id="recipientReceives">-- RPK</strong>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="button"
+                        id="approveButton"
+                        class="btn btn-secondary"
+                        data-i18n="approveTokens"
+                        disabled>
+                        1. Approve tokens
+                    </button>
+
+                    <button type="submit"
+                        id="sendButton"
+                        class="btn btn-primary"
+                        data-i18n="sendTransfer"
+                        disabled>
+                        2. Send transfer
+                    </button>
+
+                </div>
+
+                <p id="sendStatus" role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Track Remittance -->
+        <section id="track" class="card feature-section">
+
+            <div class="section-heading">
+                <h2 data-i18n="trackTransfer">
+                    Track transfer
+                </h2>
+
+                <p data-i18n="trackDescription">
+                    Enter your transfer ID to check its current status.
+                </p>
+            </div>
+
+            <form id="lookupForm">
+
+                <label for="remittanceId"
+                    data-i18n="transferId">
+                    Transfer ID
+                </label>
+
+                <input type="number"
+                    id="remittanceId"
+                    min="1"
+                    placeholder="1"
+                    required>
+
+                <button type="submit"
+                    id="lookupButton"
+                    class="btn btn-primary"
+                    data-i18n="findTransfer"
+                    disabled>
+                    Find transfer
+                </button>
+
+            </form>
+
+            <div id="remittanceResult" hidden>
+
+                <div class="summary-row">
+                    <span data-i18n="status">Status</span>
+                    <strong id="statusText">--</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span data-i18n="sender">Sender</span>
+                    <span id="senderDisplay" dir="ltr">--</span>
+                </div>
+
+                <div class="summary-row">
+                    <span data-i18n="recipient">Recipient</span>
+                    <span id="recipientDisplay" dir="ltr">--</span>
+                </div>
+
+                <div class="summary-row">
+                    <span data-i18n="amount">Amount</span>
+                    <strong id="amountDisplay">--</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span data-i18n="expiryTime">Claim deadline</span>
+                    <strong id="expiryDisplay">--</strong>
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="button"
+                        id="claimButton"
+                        class="btn btn-primary"
+                        data-i18n="claimMoney"
+                        disabled>
+                        Claim tokens
+                    </button>
+
+                    <button type="button"
+                        id="refundButton"
+                        class="btn btn-secondary"
+                        data-i18n="requestRefund"
+                        disabled>
+                        Request refund
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p id="trackStatus" role="status"></p>
+
+        </section>
+
+        <!-- Transaction History -->
+        <section id="history" class="card feature-section">
+
+            <h2 data-i18n="transactionHistory">
+                Transaction history
+            </h2>
+
+            <div id="transactionHistory" class="empty-state">
+
+                <p data-i18n="noTransactions">
+                    No transactions to display.
+                </p>
+
+                <small data-i18n="historyHelp">
+                    Your transfers will appear here when available.
+                </small>
+
+            </div>
+
+        </section>
+
+
+<!-- Real financial cost comparison -->
+
+<section id="compare" class="card feature-section">
+
+    <div class="section-heading">
+        <h2>Compare remittance costs</h2>
+        <p>
+            Explore real provider pricing and blockchain
+            transaction costs.
+        </p>
+    </div>
+
+    <div class="testnet-notice">
+        United States to Pakistan | USD to PKR
+    </div>
+
+    <br>
+
+    <form id="realComparisonForm">
+
+        <label for="quoteAmount">
+            Transfer budget (USD)
+        </label>
+
+        <input type="number"
+            id="quoteAmount"
+            value="200"
+            min="1"
+            max="100000"
+            step="0.01"
+            required>
+
+        <div class="transfer-summary">
+
+            <div class="summary-row">
+                <span>Reference exchange rate</span>
+                <strong id="liveExchangeRate">--</strong>
+            </div>
+
+            <small id="exchangeRateTimestamp"></small>
+
+            <a href="https://www.exchangerate-api.com"
+                target="_blank"
+                rel="noopener noreferrer">
+                Rates by ExchangeRate-API
+            </a>
+
+        </div>
+
+        <button type="submit"
+            class="btn btn-primary"
+            id="fetchQuotesButton"
+            disabled>
+            Compare costs
+        </button>
+
+    </form>
+
+    <p id="quoteStatus" role="status"></p>
+
+    <!-- Wise pricing -->
+
+    <article class="card">
+
+        <h3>Wise</h3>
+
+        <small>Dynamic provider pricing</small>
+
+        <div id="wiseQuoteResults" class="empty-state">
+            Retrieve a quote to view available payment methods.
+        </div>
+
+    </article>
+
+    <br>
+
+    <!-- Published banking tariff -->
+
+    <article class="card">
+
+        <h3>Traditional banking</h3>
+
+        <small>Bank of America — published wire fees</small>
+
+        <div class="summary-row">
+            <span>International USD wire fee</span>
+            <strong>$45.00</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Foreign-currency wire fee</span>
+            <strong>$0.00</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Exchange rate markup</span>
+            <strong>Quote required</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Total transfer cost</span>
+            <strong>Unavailable</strong>
+        </div>
+
+        <small>
+            Additional charges may apply. These are published
+            tariffs, not a complete Pakistan-specific quote.
+        </small>
+
+        <a href="https://info.bankofamerica.com/en/digital-banking/wire-transfers"
+            target="_blank"
+            rel="noopener noreferrer">
+            View official fee information
+        </a>
+
+    </article>
+
+    <br>
+
+    <!-- World Bank benchmark -->
+
+    <article class="card">
+
+        <h3>Remittance market benchmark</h3>
+
+        <small>World Bank | Q3 2025 | Historical data</small>
+
+        <div class="summary-row">
+            <span>Average cost of sending $200</span>
+            <strong>3.81%</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Average cost of sending $500</span>
+            <strong>2.94%</strong>
+        </div>
+
+        <small>
+            Average across surveyed US-to-Pakistan
+            remittance providers, not banks alone.
+        </small>
+
+        <a href="https://remittanceprices.worldbank.org/corridor/United-States/Pakistan"
+            target="_blank"
+            rel="noopener noreferrer">
+            View World Bank data
+        </a>
+
+    </article>
+
+    <br>
+
+    <!-- Blockchain cost analysis -->
+
+    <article class="card">
+
+        <h3>RemitChain Pakistan</h3>
+
+        <small>Measured blockchain transaction costs</small>
+
+        <div class="summary-row">
+            <span>Smart contract platform fee</span>
+            <strong>0 RPK</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Token approval gas</span>
+            <strong id="measuredApprovalGas">--</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Remittance creation gas</span>
+            <strong id="measuredSendGas">--</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Recipient claim gas</span>
+            <strong id="measuredClaimGas">--</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Total testnet network fee</span>
+            <strong id="measuredTotalGas">--</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Real-world settlement cost</span>
+            <strong>Not yet established</strong>
+        </div>
+
+        <div class="simulation-notice">
+            Sepolia ETH and RPK are test tokens.
+            No real PKR settlement occurs.
+        </div>
+
+    </article>
+
+    <!-- Financial comparison chart -->
+
+    <div id="realComparisonChart" hidden></div>
+
+</section>
+
+
+        <!-- Simulated Pakistani Payout -->
+        
+<!-- Pakistani local payout simulation -->
+
+<section id="payout" class="card feature-section">
+
+    <div class="section-heading">
+
+        <h2 data-i18n="localPayoutTitle">
+            Receive money in Pakistan
+        </h2>
+
+        <p data-i18n="localPayoutDescription">
+            Explore local payout methods for your
+            completed remittances.
+        </p>
+
+    </div>
+
+    <div class="simulation-notice"
+        data-i18n="localPayoutNotice">
+
+        Educational simulation only.
+        No real PKR, bank or mobile wallet
+        payment will be processed.
+
+    </div>
+
+    <form id="payoutForm">
+
+        <label for="payoutTransferId"
+            data-i18n="payoutTransferIdLabel">
+            Transfer ID
+        </label>
+
+        <input type="number"
+            id="payoutTransferId"
+            min="1"
+            step="1"
+            placeholder="3"
+            required>
+
+        <button type="submit"
+            id="verifyPayoutButton"
+            class="btn btn-primary"
+            data-i18n="verifyPayout"
+            disabled>
+
+            Verify remittance
+
+        </button>
+
+    </form>
+
+    <p id="payoutStatus" role="status"></p>
+
+    <div id="payoutDetails" hidden>
+
+        <div class="transfer-summary">
+
+            <div class="summary-row">
+
+                <span data-i18n="payoutVerification">
+                    Blockchain verification
+                </span>
+
+                <strong id="payoutVerificationStatus">
+                    --
+                </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span data-i18n="payoutClaimedAmount">
+                    Claimed amount
+                </span>
+
+                <strong id="payoutTokenAmount">
+                    --
+                </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span data-i18n="payoutRecipient">
+                    Recipient wallet
+                </span>
+
+                <strong id="payoutRecipientAddress">
+                    --
+                </strong>
+
+            </div>
+
+        </div>
+
+        <label for="localPayoutMethod"
+            data-i18n="selectPayoutMethod">
+
+            Select payout method
+
+        </label>
+
+        <select id="localPayoutMethod" required>
+
+            <option value="">
+                Select a method
+            </option>
+
+            <option value="bank">
+                Pakistani bank transfer
+            </option>
+
+            <option value="jazzcash">
+                JazzCash
+            </option>
+
+            <option value="easypaisa">
+                Easypaisa
+            </option>
+
+            <option value="nayapay">
+                NayaPay
+            </option>
+
+            <option value="sadapay">
+                SadaPay
+            </option>
+
+            <option value="cash">
+                Cash collection
+            </option>
+
+        </select>
+
+        <button type="button"
+            id="simulatePayoutButton"
+            class="btn btn-primary"
+            data-i18n="simulatePayout"
+            disabled>
+
+            Simulate payout
+
+        </button>
+
+    </div>
+
+    <div id="payoutReceipt" hidden></div>
+
+</section>
+        
+<!-- NFT Transaction Certificates -->
+
+<section id="certificates" class="card feature-section">
+
+    <div class="section-heading">
+
+        <h2 data-i18n="certificateTitle">
+            Digital transaction certificates
+        </h2>
+
+        <p data-i18n="certificateDescription">
+            Generate and verify permanent blockchain
+            certificates for completed remittances.
+        </p>
+
+    </div>
+
+    <div class="simulation-notice"
+        data-i18n="certificateNotice">
+
+        Educational Sepolia certificates only.
+        These certificates are non-transferable
+        and do not represent real financial payments.
+
+    </div>
+
+    <div class="transfer-summary">
+
+        <div class="summary-row">
+
+            <span data-i18n="certificateNetwork">
+                Blockchain network
+            </span>
+
+            <strong>Sepolia</strong>
+
+        </div>
+
+        <div class="summary-row">
+
+            <span data-i18n="certificateStandard">
+                Certificate standard
+            </span>
+
+            <strong>ERC-721</strong>
+
+        </div>
+
+        <div class="summary-row">
+
+            <span data-i18n="certificateTotal">
+                Total certificates issued
+            </span>
+
+            <strong id="certificateTotalCount">
+                --
+            </strong>
+
+        </div>
+
+    </div>
+
+    <form id="certificateForm">
+
+        <label for="certificateTransferId"
+            data-i18n="certificateTransferLabel">
+
+            Remittance ID
+
+        </label>
+
+        <input type="number"
+            id="certificateTransferId"
+            min="1"
+            step="1"
+            placeholder="3"
+            required>
+
+        <button type="submit"
+            id="verifyCertificateButton"
+            class="btn btn-primary"
+            data-i18n="verifyCertificate"
+            disabled>
+
+            Check certificate eligibility
+
+        </button>
+
+    </form>
+
+    <p id="certificateStatus" role="status"></p>
+
+    <div id="certificateDetails" hidden>
+
+        <div class="transfer-summary">
+
+            <div class="summary-row">
+
+                <span data-i18n="certificateEligibility">
+                    Eligibility
+                </span>
+
+                <strong id="certificateEligibilityStatus">
+                    --
+                </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span data-i18n="certificateRecipient">
+                    Recipient wallet
+                </span>
+
+                <strong id="certificateRecipientAddress">
+                    --
+                </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span data-i18n="certificateAmount">
+                    Claimed test tokens
+                </span>
+
+                <strong id="certificateTokenAmount">
+                    --
+                </strong>
+
+            </div>
+
+        </div>
+
+        <button type="button"
+            id="mintCertificateButton"
+            class="btn btn-primary"
+            data-i18n="mintCertificate"
+            disabled>
+
+            Generate NFT certificate
+
+        </button>
+
+    </div>
+
+    <div id="certificateDisplay" hidden>
+
+        <h3 data-i18n="certificateYourNFT">
+            Transaction certificate
+        </h3>
+
+        <img id="certificateImage"
+            alt="RemitChain digital transaction certificate"
+            style="width: 100%; border-radius: 12px;">
+
+        <div id="certificateMetadata"
+            class="transfer-summary">
+        </div>
+
+        <a id="certificateExplorerLink"
+            class="btn btn-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="certificateViewBlockchain">
+
+            View on blockchain
+
+        </a>
+
+    </div>
+
+</section>
+
+
+        <!-- Blockchain Transparency -->
+        <section class="card feature-section">
+
+            <h2 data-i18n="transparency">
+                Blockchain transparency
+            </h2>
+
+            <p data-i18n="transparencyDescription">
+                Independently inspect our smart contracts on Sepolia.
+            </p>
+
+            <div class="contract-links">
+
+                <a href="https://sepolia.etherscan.io/address/0xFb39A5DC25eB9E47dEB572A6a622E26fA397b4D8"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-i18n="viewToken">
+                    View RemitPK contract
+                </a>
+
+                <a href="https://sepolia.etherscan.io/address/0xeC674266966404249948C63324a45B8A0b2a346a"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-i18n="viewEscrow">
+                    View escrow contract
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <strong>RemitChain Pakistan</strong>
+
+        <p data-i18n="footerDescription">
+            A blockchain remittance research and educational project.
+        </p>
+
+        <p>Ethereum Sepolia Testnet</p>
+
+    </footer>
+
+</body>
+</html>
